@@ -10,12 +10,6 @@ Turnstile Siteverify Client
 
 This is a Java client library for the Cloudflare Turnstile Siteverify API. It provides a simple and efficient way to verify Turnstile tokens in your Java applications.
 
-## Features
-
-- Easy-to-use API for verifying Turnstile tokens
-- Built with OkHttp for efficient HTTP requests
-- Uses Jackson for JSON parsing
-
 ## Installation
 
 To use this library in your project, add the following dependency to your `pom.xml` file:
