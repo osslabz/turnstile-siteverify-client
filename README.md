@@ -88,3 +88,5 @@ A custom `ObjectMapper` needs the `JavaTimeModule` and must ignore unknown prope
 fields the response class doesn't map.
 
 ## License
+
+Apache License 2.0, see [LICENSE](LICENSE).
