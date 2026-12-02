@@ -6,11 +6,12 @@
 [![Reproducible Builds](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/jvm-repo-rebuild/reproducible-central/master/content/net/osslabz/turnstile-siteverify-client/badge.json)](https://github.com/jvm-repo-rebuild/reproducible-central/blob/master/content/net/osslabz/turnstile-siteverify-client/README.md)
 [![Maven Central](https://img.shields.io/maven-central/v/net.osslabz/turnstile-siteverify-client?label=Maven%20Central)](https://central.sonatype.com/artifact/net.osslabz/turnstile-siteverify-client)
 
-This is a Java client library for the Cloudflare Turnstile Siteverify API. It provides a simple and efficient way to verify Turnstile tokens in your Java applications.
+Java client for the [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) siteverify API. It checks a Turnstile token
+and tells you whether the visitor passed the challenge.
 
 ## Installation
 
-To use this library in your project, add the following dependency to your `pom.xml` file:
+Requires Java 17 or later.
 
 ```xml
 <dependency>
@@ -57,6 +58,8 @@ TurnstileSiteverifyClient turnstile = new TurnstileSiteverifyClient("your-secret
 boolean human = turnstile.isValid("login", httpServletRequest);
 ```
 
+The `HttpServletRequest` overload needs the Jakarta Servlet API on the classpath; the library declares it as `provided`.
+
 Without a servlet request, pass the token and the visitor's IP yourself. The IP is optional; pass `null` to leave
 it out:
 
@@ -83,7 +86,5 @@ TurnstileSiteverifyClient turnstile = new TurnstileSiteverifyClient(httpClient, 
 
 A custom `ObjectMapper` needs the `JavaTimeModule` and must ignore unknown properties, because siteverify returns
 fields the response class doesn't map.
-
-Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## License
